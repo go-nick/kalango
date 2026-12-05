@@ -1,5 +1,5 @@
 // The focused-window border, for shell panels: a 2px blue -> green gradient that
-// slowly turns. Same formula as patches/kde-rounded-corners-spin-gradient.patch
+// slowly turns. Same formula as packaging/kde-rounded-corners/kde-rounded-corners-spin-gradient.patch
 // (t = dot(uv - 0.5, dir) + 0.5, one clockwise turn every Theme.spinSeconds), so
 // a panel looks exactly like the active window. Fill it over its parent.
 import QtQuick
