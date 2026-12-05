@@ -14,7 +14,7 @@ Build tools in that list are only needed until the pieces in group 2 ship as RPM
 
 | Software | Version | Installed by | Goes to | Notes |
 |---|---|---|---|---|
-| Quickshell | v0.3.2 | `scripts/build-quickshell.sh` | `~/.local` | Top bar, launcher and notification server. Built against Qt private API: rebuild on Qt updates |
+| Quickshell | v0.3.2 | **kalango OBS package** `quickshell` (`packaging/quickshell`), built from source | `/usr/bin/qs`, updated by zypper | Top bar, launcher and notification server. Uses Qt's private API: the package requires the exact Qt it was built with, and OBS rebuilds it when Qt changes |
 | KDE-Rounded-Corners + `patches/kde-rounded-corners-spin-gradient.patch` | v0.11.0 | `scripts/build-borders.sh` | `/usr` (sudo `cmake --install`, **not tracked by rpm**) | Window borders. Must be rebuilt for every KWin version (#6) |
 | Krohnkite + `patches/krohnkite-cross-screen-focus.patch` | 0.9.9.2 | `scripts/install-krohnkite.sh` | `~/.local/share/kwin/scripts` | Tiling (KWin script) |
 | Nerd Fonts (12 monospace families) | latest release, **unpinned** | `scripts/install-fonts.sh` | `~/.local/share/fonts/NerdFonts` | Pin a version when packaging; check which already exist in openSUSE repos |
