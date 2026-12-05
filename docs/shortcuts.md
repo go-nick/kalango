@@ -27,7 +27,7 @@ Windows tile automatically (Krohnkite). The mouse still works for everything.
 | Keys | Action |
 |---|---|
 | Meta + H / J / K / L | Focus left / down / up / right |
-| Alt + Tab | Classic window switcher |
+| Alt + Tab | Window switcher: a carousel of window previews on the left |
 | Meta + W | Overview of all windows and desktops |
 | Meta + . | Emoji picker |
 | Meta + , | System Settings |

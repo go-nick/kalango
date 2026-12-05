@@ -11,6 +11,8 @@ kw kdeglobals KDE LookAndFeelPackage org.kalango.desktop
 plasma-apply-desktoptheme kalango >/dev/null
 kw kwinrc org.kde.kdecoration2 library org.kde.kwin.aurorae
 kw kwinrc org.kde.kdecoration2 theme __aurorae__svg__kalango
+# Alt+Tab: kalango's switcher (home/.local/share/kwin/tabbox/kalango), a vertical carousel
+kw kwinrc TabBox LayoutName kalango
 
 echo ":: colors"
 plasma-apply-colorscheme kalango >/dev/null
