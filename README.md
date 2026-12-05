@@ -59,18 +59,21 @@ Re-apply only the KDE settings (no downloads, no sudo): `./apply.sh`
 ```
 home/        files copied into $HOME (@HOME@ is replaced with your home path)
 apply.sh     the exact KDE config keys kalango owns, written with kwriteconfig6
-install.sh   packages → files → fonts → krohnkite → borders → apply.sh
+install.sh   kalango repo → packages → files → fonts → krohnkite → apply.sh
 scripts/     one installer per third-party piece
 sddm/        the kalango login screen theme
-patches/     kalango's changes to Krohnkite and KDE-Rounded-Corners
+patches/     kalango's changes to Krohnkite
 wallpapers/  wallpaper sources (SVG), rendered to 4K PNGs at install
 packages.txt zypper packages
 ```
 
 ## After a Plasma update
 
-The border effect is compiled against your exact KWin version. If borders vanish after
-`zypper dup`, run `kalango-borders-rebuild` (or `scripts/build-borders.sh`) and log out/in.
+The border effect is compiled against your exact KWin version. It comes from kalango's OBS
+repo, which rebuilds it whenever KWin changes, so `zypper dup` updates both together; the new
+borders show after you log out and back in. If `zypper dup` offers to remove
+`kde-rounded-corners`, the rebuild for a brand-new KWin isn't published yet: cancel and update
+a bit later.
 
 `scripts/kwin-scale-fade-only.sh` keeps a patched copy of KWin's Scale animation so the
 launcher fades instead of zooming. Re-run it after a Plasma update so the copy tracks upstream;

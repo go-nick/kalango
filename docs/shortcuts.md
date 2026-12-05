@@ -76,7 +76,6 @@ Directional focus only moves if a window exists on that side.
 |---|---|
 | `kalango-keys` | Same shortcut list in the terminal (`kalango-keys --print \| grep Tiling`) |
 | `kalango-font` | Pick a Nerd Font for the whole UI (live). `kalango-font "GeistMono Nerd Font" 11` sets one directly |
-| `kalango-borders-rebuild` | Run if the gradient borders vanish after a Plasma update (`zypper dup`), then log out/in |
 
 ## Where to tweak things
 

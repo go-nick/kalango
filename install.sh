@@ -42,9 +42,6 @@ echo ":: icons"
 echo ":: cursors"
 "$REPO/scripts/build-cursors.py"
 
-echo ":: borders"
-"$REPO/scripts/build-borders.sh"
-
 echo ":: calendar"
 "$REPO/scripts/install-calendar.sh"
 

@@ -15,7 +15,7 @@ Build tools in that list are only needed until the pieces in group 2 ship as RPM
 | Software | Version | Installed by | Goes to | Notes |
 |---|---|---|---|---|
 | Quickshell | v0.3.2 | **kalango OBS package** `quickshell` (`packaging/quickshell`), built from source | `/usr/bin/qs`, updated by zypper | Top bar, launcher and notification server. Uses Qt's private API: the package requires the exact Qt it was built with, and OBS rebuilds it when Qt changes |
-| KDE-Rounded-Corners + `patches/kde-rounded-corners-spin-gradient.patch` | v0.11.0 | `scripts/build-borders.sh` | `/usr` (sudo `cmake --install`, **not tracked by rpm**) | Window borders. Must be rebuilt for every KWin version (#6) |
+| KDE-Rounded-Corners + `kde-rounded-corners-spin-gradient.patch` | v0.11.0 | **kalango OBS package** `kde-rounded-corners` (`packaging/kde-rounded-corners`), built from source | `/usr`, updated by zypper | Window borders. Requires the exact KWin it was built for; OBS rebuilds it when KWin changes |
 | Krohnkite + `patches/krohnkite-cross-screen-focus.patch` | 0.9.9.2 | `scripts/install-krohnkite.sh` | `~/.local/share/kwin/scripts` | Tiling (KWin script) |
 | Nerd Fonts (12 monospace families) | latest release, **unpinned** | `scripts/install-fonts.sh` | `~/.local/share/fonts/NerdFonts` | Pin a version when packaging; check which already exist in openSUSE repos |
 | KWin Scale effect, kalango copy | follows installed KWin | `scripts/kwin-scale-fade-only.sh` | `~/.local/share/kwin/effects/scale` | Launcher fades instead of zooming. Becomes a patch or goes away (#6) |
@@ -33,7 +33,7 @@ kalango RPMs that install system-wide defaults (`/usr/share`, `/etc/xdg`, `/etc/
 | Quickshell config (top bar, launcher, notifications) and calendar app | `home/.config/quickshell/kalango/`, `home/.config/quickshell/kalango-calendar/` | same under `~` |
 | OS font: JetBrains Mono for generic font requests | `home/.config/fontconfig/conf.d` | same under `~` |
 | Color scheme, Konsole profile | `home/.local/share/color-schemes`, `home/.local/share/konsole` | same under `~` |
-| Tools: `kalango-font`, `kalango-keys`, `kalango-borders-rebuild`, `kalango-calendar` | `home/.local/bin`, `home/.local/share/kalango`, `home/.config/kalango` | same under `~` |
+| Tools: `kalango-font`, `kalango-keys`, `kalango-calendar` | `home/.local/bin`, `home/.local/share/kalango`, `home/.config/kalango` | same under `~` |
 | Launchers, autostart | `home/.local/share/applications`, `home/.config/autostart` | same under `~` |
 | Notification server auto-start (D-Bus, overrides Plasma's) | `home/.local/share/dbus-1/services` | same under `~` |
 | Wallpapers (24 drawings) | `wallpapers/*.svg`, rendered by `scripts/install-wallpapers.sh` | `~/.local/share/wallpapers/kalango` (4K PNG) |
