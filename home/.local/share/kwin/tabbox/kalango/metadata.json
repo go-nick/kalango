@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "KWin/WindowSwitcher",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "kalango, based on Sidebar by the KDE Visual Design Group"
+            }
+        ],
+        "Description": "kalango's Alt+Tab: a black sidebar with live previews",
+        "Id": "kalango",
+        "License": "GPLv2+",
+        "Name": "kalango"
+    }
+}
