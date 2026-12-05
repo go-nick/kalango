@@ -45,9 +45,6 @@ echo ":: cursors"
 echo ":: borders"
 "$REPO/scripts/build-borders.sh"
 
-echo ":: quickshell"
-"$REPO/scripts/build-quickshell.sh"
-
 echo ":: calendar"
 "$REPO/scripts/install-calendar.sh"
 
