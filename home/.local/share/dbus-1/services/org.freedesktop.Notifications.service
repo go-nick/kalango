@@ -4,4 +4,4 @@
 # already runs (it takes the name itself once the name is free).
 [D-BUS Service]
 Name=org.freedesktop.Notifications
-Exec=@HOME@/.local/bin/qs -c kalango -n -d
+Exec=/usr/bin/qs -c kalango -n -d
