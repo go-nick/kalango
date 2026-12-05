@@ -5,6 +5,10 @@
 # rebuilds it when Qt changes.
 %global revision 4f508be500dea6e5732cc3d50382a0048b17e7b1
 %define __builder ninja
+# openSUSE turns "control reaches end of non-void function" into an error. Several
+# switch-on-enum functions in Quickshell trip it: GCC can't tell that every value is
+# handled, or that qFatal() never returns. Keep it a warning, as in a plain build.
+%global optflags %{optflags} -Wno-error=return-type
 
 Name:           quickshell
 Version:        0.3.2
@@ -48,9 +52,11 @@ on it.
 
 %build
 # The tarball has no Git history to read the revision from
+# Qt's project setup adds an $ORIGIN runpath for bundled libraries; Quickshell has none
 %cmake \
     -DGIT_REVISION=%{revision} \
-    -DDISTRIBUTOR="kalango (OBS)"
+    -DDISTRIBUTOR="kalango (OBS)" \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON
 %cmake_build
 
 %install
