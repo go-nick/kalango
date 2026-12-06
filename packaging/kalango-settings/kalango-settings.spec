@@ -33,13 +33,13 @@ Source41:       kalango.csh
 # kdeglobals gets the color scheme's colors at build time
 BuildRequires:  kalango-plasma-theme
 BuildRequires:  python3
-# What the settings name
+# What the settings name. openSUSE wants theme packages required with a version
 Requires:       cascadia-fonts
 Requires:       jetbrains-mono-fonts
 Requires:       kalango-cursors
-Requires:       kalango-icon-theme
-Requires:       kalango-kvantum-theme
-Requires:       kalango-plasma-theme
+Requires:       kalango-icon-theme >= 1.0
+Requires:       kalango-kvantum-theme >= 1.0
+Requires:       kalango-plasma-theme >= 1.0
 Requires:       kalango-shell
 Requires:       kalango-wallpapers
 Requires:       kde-rounded-corners
