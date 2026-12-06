@@ -22,7 +22,7 @@ echo ":: icons"
 /usr/libexec/plasma-changeicons kalango >/dev/null 2>&1
 
 echo ":: cursor"
-# Built by scripts/build-cursors.py; applies live
+# The kalango-cursors package; applies live
 plasma-apply-cursortheme kalango-cursors >/dev/null
 
 echo ":: app style"
