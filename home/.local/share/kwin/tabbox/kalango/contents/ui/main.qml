@@ -32,6 +32,13 @@ KWin.TabBoxSwitcher {
 
     readonly property real screenFactor: screenGeometry.width / screenGeometry.height
 
+    // Every entry has the same height, worked out from the panel width alone, so the
+    // carousel never depends on an entry that may be gone
+    readonly property real panelWidth: screenGeometry.width * 0.15
+    readonly property real entryMargin: Kirigami.Units.smallSpacing * 2
+    readonly property real thumbHeight: Math.round((panelWidth - 2 * gap - 2 * entryMargin) / screenFactor)
+    readonly property real itemHeight: thumbHeight + Kirigami.Units.smallSpacing + Kirigami.Units.iconSizes.smallMedium + 2 * entryMargin
+
     currentIndex: thumbnailListView.currentIndex
 
     PlasmaCore.Dialog {
@@ -45,7 +52,7 @@ KWin.TabBoxSwitcher {
 
         mainItem: Rectangle {
             id: panel
-            width: tabBox.screenGeometry.width * 0.15
+            width: tabBox.panelWidth
             height: tabBox.screenGeometry.height
             color: tabBox.panelColor
 
@@ -77,12 +84,17 @@ KWin.TabBoxSwitcher {
                     model: tabBox.model
                     anchors.fill: parent
                     spacing: tabBox.gap
+                    // No dragging with the mouse; the arrow keys still move the selection
+                    // (they'd follow interactive otherwise)
                     interactive: false
+                    keyNavigationEnabled: true
                     // Carousel: keep the selected window centred and slide the list
                     highlightRangeMode: ListView.StrictlyEnforceRange
-                    preferredHighlightBegin: (height - currentItemHeight) / 2
-                    preferredHighlightEnd: (height + currentItemHeight) / 2
-                    readonly property real currentItemHeight: currentItem ? currentItem.height : 0
+                    // Fixed numbers, not bound to currentItem: when the window list
+                    // changes, currentItem is torn down mid-update, and a range bound
+                    // to it made KWin crash (QQuickListView::viewportMoved).
+                    preferredHighlightBegin: (height - tabBox.itemHeight) / 2
+                    preferredHighlightEnd: (height + tabBox.itemHeight) / 2
                     highlightMoveDuration: Kirigami.Units.longDuration
                     highlightResizeDuration: 0
 
@@ -97,7 +109,7 @@ KWin.TabBoxSwitcher {
                         id: delegate
                         readonly property bool selected: ListView.isCurrentItem
                         width: thumbnailListView.width
-                        height: delegateColumn.implicitHeight + 2 * delegateColumn.anchors.margins
+                        height: tabBox.itemHeight
                         focus: ListView.isCurrentItem
                         // Neighbours shrink and fade
                         scale: selected ? 1 : 0.85
@@ -122,14 +134,14 @@ KWin.TabBoxSwitcher {
                                 left: parent.left
                                 top: parent.top
                                 right: parent.right
-                                margins: Kirigami.Units.smallSpacing * 2
+                                margins: tabBox.entryMargin
                             }
 
                             spacing: Kirigami.Units.smallSpacing
 
                             Item {
                                 Layout.fillWidth: true
-                                implicitHeight: Math.round(delegateColumn.width / tabBox.screenFactor)
+                                implicitHeight: tabBox.thumbHeight
 
                                 KWin.WindowThumbnail {
                                     anchors.fill: parent
