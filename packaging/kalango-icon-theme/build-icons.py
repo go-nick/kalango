@@ -10,22 +10,25 @@ Inherits, so Papirus updates keep working.
 The glow is layered translucent lines, not an SVG filter, because icon renderers
 may ignore filters.
 
-Generated from the installed Papirus (papirus-icon-theme, official repos), so it
-follows Papirus updates when re-run.
+Generated from the installed Papirus (papirus-icon-theme, official repos) when the
+kalango-icon-theme package builds; OBS rebuilds it whenever Papirus changes, so new
+icons get kalango's style by themselves.
 
-Output: ~/.local/share/icons/kalango/ (or the folder given as an argument)
+Papirus's links stay links: its @2x sizes and its icon aliases. Copying through
+them would make thousands of duplicates.
+
+Usage: build-icons.py <output folder>
 """
 import configparser
 import os
 import re
 import shutil
-import subprocess
 import sys
 from pathlib import Path
 
 PAPIRUS = Path("/usr/share/icons/Papirus")
 INDEX = Path("/usr/share/icons/Papirus-Dark/index.theme")
-DST = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home() / ".local/share/icons/kalango"
+DST = Path(sys.argv[1])
 
 FRONT = "#5294e2"   # Papirus's blue folder front, which identifies the icons we replace
 SYMBOL = "#1d344f"  # Papirus's symbol color on those icons
@@ -77,6 +80,50 @@ def redraw(svg):
             f'{folder(size)}{symbols}</svg>')
 
 
+def size_link(directory):
+    """The size a Papirus size folder links to (16x16@2x -> 16x16), or None."""
+    if directory.is_symlink() and "/" not in str(directory.readlink()):
+        return directory.readlink()
+    return None
+
+
+def link_sizes(theme):
+    """Papirus's linked sizes become the same links here: no copies of whole sizes."""
+    for size in theme.iterdir():
+        target = size_link(size)
+        if target and not (DST / size.name).exists(follow_symlinks=False):
+            DST.mkdir(parents=True, exist_ok=True)
+            (DST / size.name).symlink_to(target)
+
+
+def link_aliases(aliases):
+    """Papirus's icon aliases, as links to the icon they name. An alias can name
+    another alias, so this goes round until nothing more links. What's left names an
+    icon kalango doesn't restyle (Papirus's panel icons, say): it gets its own copy,
+    in kalango's style, as it always had."""
+    while aliases:
+        left = []
+        for alias in aliases:
+            out, target, _, _ = alias
+            if (out.parent / target).exists():
+                out.symlink_to(target)
+            else:
+                left.append(alias)
+        if len(left) == len(aliases):
+            break
+        aliases = left
+    for out, _, source, style in aliases:
+        out.write_text(style(source.read_text()))
+
+
+def neon(text):
+    """A single-color interface icon in neon. KDE repaints the ColorScheme-Text class
+    with the color scheme's text color, so the class is renamed."""
+    text = re.sub(r"\.ColorScheme-Text\s*\{\s*color:\s*#[0-9a-fA-F]+",
+                  f".KalangoIcon {{ color:{NEON}", text)
+    return text.replace("ColorScheme-Text", "KalangoIcon")
+
+
 def neon_interface(dirs, papirus):
     """Copy Papirus's single-color interface icons in neon.
 
@@ -84,9 +131,15 @@ def neon_interface(dirs, papirus):
     class is renamed. Warning colors (ColorScheme-Negative*, ...) stay as they are.
     """
     dark = INDEX.parent
+    aliases = []
     for source in sorted([*dark.glob("*/actions"), *dark.glob("*/symbolic/*")]):
         name = str(source.relative_to(dark))
         if not papirus.has_section(name) or not source.is_dir():
+            continue
+        # A linked size (16x16@2x -> 16x16) is already a link here: nothing to copy
+        if size_link(dark / name.split("/")[0]):
+            if (DST / name).exists() and name not in dirs:
+                dirs.append(name)
             continue
         out = DST / name
         for icon in source.iterdir():
@@ -95,12 +148,14 @@ def neon_interface(dirs, papirus):
             text = icon.read_text()
             if "ColorScheme-Text" not in text:
                 continue
-            text = re.sub(r"\.ColorScheme-Text\s*\{\s*color:\s*#[0-9a-fA-F]+",
-                          f".KalangoIcon {{ color:{NEON}", text)
             out.mkdir(parents=True, exist_ok=True)
-            (out / icon.name).write_text(text.replace("ColorScheme-Text", "KalangoIcon"))
+            if icon.is_symlink():  # an alias stays an alias, once its target is here
+                aliases.append((out / icon.name, icon.readlink(), icon, neon))
+                continue
+            (out / icon.name).write_text(neon(text))
         if out.exists() and name not in dirs:
             dirs.append(name)
+    link_aliases(aliases)
 
 
 def main():
@@ -112,10 +167,17 @@ def main():
     papirus.read(INDEX)
 
     dirs = []
+    link_sizes(PAPIRUS)
+    link_sizes(INDEX.parent)
+    aliases = []
     # Real directories first: big sizes are symlinks to them (96 -> 48, 128 -> 64)
     for places in sorted(PAPIRUS.glob("*/places"), key=Path.is_symlink):
         name = f"{places.parent.name}/places"
         out = DST / name
+        if size_link(places.parent):  # a linked size: already a link here
+            if out.exists() and papirus.has_section(name):
+                dirs.append(name)
+            continue
         if places.is_symlink():
             target = places.readlink()
             # normpath: the size directory doesn't exist yet, so stat can't walk "../"
@@ -131,6 +193,9 @@ def main():
             if FRONT not in text:
                 continue
             out.mkdir(parents=True, exist_ok=True)
+            if icon.is_symlink():  # an alias stays an alias, once its target is here
+                aliases.append((out / icon.name, icon.readlink(), icon, redraw))
+                continue
             (out / icon.name).write_text(redraw(text))
         for icon in ("user-trash", "user-trash-full"):
             source = places / f"{icon}.svg"
@@ -140,6 +205,7 @@ def main():
                 (out / source.name).write_text(trash(size, icon.endswith("full")))
         if out.exists() and papirus.has_section(name):
             dirs.append(name)
+    link_aliases(aliases)
 
     neon_interface(dirs, papirus)
 
@@ -157,7 +223,6 @@ def main():
     with open(DST / "index.theme", "w") as f:
         theme.write(f, space_around_delimiters=False)
 
-    subprocess.run(["gtk-update-icon-cache", "-q", "-f", "-t", DST], check=False)
     print(f"   {DST} ({sum(1 for _ in DST.rglob('*.svg'))} icons)")
 
 
