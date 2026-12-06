@@ -16,6 +16,8 @@ Source0:        global-theme.json
 Source1:        global-theme-defaults
 Source2:        preview.png
 Source3:        fullscreenpreview.jpg
+# The desktop new users start with: no panel, the wallpaper slideshow
+Source4:        global-theme-layout.js
 # Plasma style: Breeze's shapes with kalango's colors
 Source10:       plasma-style.json
 # Window decoration (Aurorae)
@@ -51,6 +53,7 @@ install -Dm 644 %{SOURCE0} $d/plasma/look-and-feel/org.kalango.desktop/metadata.
 install -Dm 644 %{SOURCE1} $d/plasma/look-and-feel/org.kalango.desktop/contents/defaults
 install -Dm 644 %{SOURCE2} $d/plasma/look-and-feel/org.kalango.desktop/contents/previews/preview.png
 install -Dm 644 %{SOURCE3} $d/plasma/look-and-feel/org.kalango.desktop/contents/previews/fullscreenpreview.jpg
+install -Dm 644 %{SOURCE4} $d/plasma/look-and-feel/org.kalango.desktop/contents/layouts/org.kde.plasma.desktop-layout.js
 install -Dm 644 %{SOURCE10} $d/plasma/desktoptheme/kalango/metadata.json
 install -Dm 644 %{SOURCE20} $d/aurorae/themes/kalango/metadata.desktop
 install -m 644 %{SOURCE21} %{SOURCE22} %{SOURCE23} %{SOURCE24} %{SOURCE25} %{SOURCE26} $d/aurorae/themes/kalango/

@@ -36,8 +36,9 @@ kbuildsycoca6 >/dev/null 2>&1 || true
 
 echo ":: fonts"
 # They come from openSUSE now: the Nerd Font copies the old download left behind
-# would show up twice in kalango-font
-rm -rf "$HOME/.local/share/fonts/NerdFonts"
+# would show up twice in kalango-font. The font settings are kalango-settings' now,
+# system-wide: the old personal copy goes
+rm -rf "$HOME/.local/share/fonts/NerdFonts" "$HOME/.config/fontconfig/conf.d/60-kalango-fonts.conf"
 fc-cache -f >/dev/null
 
 echo ":: krohnkite"
