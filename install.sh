@@ -19,8 +19,9 @@ for d in /usr/share/sddm/themes/kalango /usr/share/fonts/kalango; do
     fi
 done
 
-echo ":: packages (sudo)"
-grep -vE '^\s*(#|$)' "$REPO/packages.txt" | xargs sudo zypper --non-interactive install --no-recommends
+echo ":: kalango (sudo)"
+# The kalango package installs everything kalango is (see packaging/kalango)
+sudo zypper --non-interactive install --no-recommends kalango
 
 echo ":: files -> \$HOME"
 # Copy home/ into $HOME, filling in @HOME@ placeholders

@@ -60,10 +60,10 @@ Re-apply only the KDE settings (no downloads, no sudo): `./apply.sh`
 home/        files copied into $HOME (@HOME@ is replaced with your home path)
 apply.sh     puts kalango's settings (kalango-settings) in your config, then reloads live:
              shortcuts, default browser, APP_OPACITY
-install.sh   kalango repo → packages → files → apply.sh
+install.sh   kalango repo → the kalango package → files → apply.sh
+packaging/   kalango's packages, built on OBS; packaging/kalango installs them all
 scripts/     one installer per third-party piece
 patches/     kalango's changes to Krohnkite
-packages.txt zypper packages
 ```
 
 ## After a Plasma update
