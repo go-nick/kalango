@@ -114,7 +114,7 @@ Scope {
             // Release the keyboard as soon as we close, before the animation ends,
             // so focus is back on the previous window right away
             WlrLayershell.keyboardFocus: root.open ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
-            WlrLayershell.namespace: "kalango-launcher"
+            WlrLayershell.namespace: "utility"
             // Blur the whole monitor behind the launcher, not just the panel
             BackgroundEffect.blurRegion: Region { item: backdrop }
 

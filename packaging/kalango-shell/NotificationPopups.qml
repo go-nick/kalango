@@ -20,7 +20,7 @@ Scope {
             implicitHeight: stack.implicitHeight
             color: "transparent"
             WlrLayershell.layer: WlrLayer.Overlay
-            WlrLayershell.namespace: "kalango-notifications"
+            WlrLayershell.namespace: "notification"
 
             Column {
                 id: stack

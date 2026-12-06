@@ -190,7 +190,7 @@ Scope {
             mask: Region { item: zone }
             color: "transparent"
             WlrLayershell.layer: WlrLayer.Top
-            WlrLayershell.namespace: "kalango-bar"
+            WlrLayershell.namespace: "dock"
             // Blur only behind the islands
             BackgroundEffect.blurRegion: Region {
                 Region { item: left; radius: left.radius }

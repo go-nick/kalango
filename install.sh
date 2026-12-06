@@ -53,6 +53,11 @@ echo ":: icons"
 # They come from the kalango-icon-theme package now: the old generated copy would hide it
 rm -rf "$HOME/.local/share/icons/kalango"
 
+echo ":: open/close animation"
+# kalango's shell surfaces now tell KWin what they are, so its own Scale effect leaves
+# them alone: the old patched copy of the effect goes
+rm -rf "$HOME/.local/share/kwin/effects/scale"
+
 echo ":: shell"
 # The top bar, launcher, tools and their launchers come from the kalango-shell package
 # now: the old copies would hide it. A linked config (development) stays

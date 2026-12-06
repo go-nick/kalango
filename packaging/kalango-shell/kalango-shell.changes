@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Sun Dec  6 22:30:33 UTC 2026 - Nicholas Paolillo <niku01@gmail.com>
+
+- Tell KWin what each surface is (dock, notification, utility), so its Scale effect fades them without zooming, with no patched copy of the effect
+
+-------------------------------------------------------------------
 Sun Dec  6 21:43:51 UTC 2026 - Nicholas Paolillo <niku01@gmail.com>
 
 - Have desktop-file-validate in the build, for rpmlint's launcher check
