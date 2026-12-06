@@ -26,8 +26,6 @@ echo ":: files -> \$HOME"
 # Copy home/ into $HOME, filling in @HOME@ placeholders
 (cd "$REPO/home" && find . -type f) | while read -r f; do
     dest="$HOME/${f#./}"
-    # Never clobber favorites someone already starred
-    [[ "$f" == */keys-favorites.json && -e "$dest" ]] && continue
     mkdir -p "$(dirname "$dest")"
     # Dev setups symlink repo dirs into $HOME; writing a file onto itself would empty it
     [[ "$(realpath -m "$dest")" == "$(realpath "$REPO/home/$f")" ]] && continue
@@ -52,6 +50,17 @@ rm -rf "$HOME/.local/share/wallpapers/kalango"
 echo ":: icons"
 # They come from the kalango-icon-theme package now: the old generated copy would hide it
 rm -rf "$HOME/.local/share/icons/kalango"
+
+echo ":: shell"
+# The top bar, launcher, tools and their launchers come from the kalango-shell package
+# now: the old copies would hide it. A linked config (development) stays
+rm -f "$HOME/.local/bin/kalango-keys" "$HOME/.local/bin/kalango-font" \
+    "$HOME/.local/share/kalango/keys.qml" \
+    "$HOME/.local/share/applications/kalango-launcher.desktop" \
+    "$HOME/.local/share/applications/kalango-hints.desktop" \
+    "$HOME/.local/share/applications/kalango-keys.desktop" \
+    "$HOME/.config/autostart/kalango-shell.desktop"
+[[ -L "$HOME/.config/quickshell/kalango" ]] || rm -rf "$HOME/.config/quickshell/kalango"
 
 echo ":: plasma theme"
 # It comes from the kalango-plasma-theme package now: the old copies would hide it
