@@ -31,7 +31,7 @@ kalango RPMs that install system-wide defaults (`/usr/share`, `/etc/xdg`, `/etc/
 |---|---|---|
 | Quickshell config (top bar, launcher, notifications) | **kalango OBS package** `kalango-shell` (`packaging/kalango-shell`); a copy or link in `~/.config/quickshell/kalango` takes precedence, for development | `/etc/xdg/quickshell/kalango`, updated by zypper |
 | Calendar app | `home/.config/quickshell/kalango-calendar/` | same under `~` |
-| OS font: JetBrains Mono for generic font requests | `home/.config/fontconfig/conf.d` | same under `~` |
+| OS font: JetBrains Mono, then icons and braille | **kalango OBS package** `kalango-settings` (`packaging/kalango-settings`) | `/usr/share/fontconfig/conf.avail`, enabled in `/etc/fonts/conf.d` |
 | Color scheme, Konsole profile | **kalango OBS package** `kalango-plasma-theme` (`packaging/kalango-plasma-theme`); Konsole at 50% glass, `APP_OPACITY` makes a personal copy with another value | `/usr/share/color-schemes`, `/usr/share/konsole`, updated by zypper |
 | Tools: `kalango-font`, `kalango-keys` | **kalango OBS package** `kalango-shell` (`packaging/kalango-shell`) | `/usr/bin`, `/usr/share/kalango`; starred shortcuts in `~/.config/kalango` |
 | Tool: `kalango-calendar` | `home/.local/bin` | same under `~` |
@@ -46,7 +46,9 @@ kalango RPMs that install system-wide defaults (`/usr/share`, `/etc/xdg`, `/etc/
 | Window decoration (Aurorae) | **kalango OBS package** `kalango-plasma-theme` (`packaging/kalango-plasma-theme`) | `/usr/share/aurorae/themes/kalango`, updated by zypper |
 | Alt+Tab switcher (based on KDE's Sidebar, GPL-2.0-or-later) | **kalango OBS package** `kalango-plasma-theme` (`packaging/kalango-plasma-theme`) | `/usr/share/kwin/tabbox/kalango`, updated by zypper |
 | Login screen (SDDM theme) | **kalango OBS package** `kalango-sddm-theme` (`packaging/kalango-sddm-theme`); brings the wallpapers, cursor and font packages | `/usr/share/sddm/themes/kalango`, `/etc/sddm.conf.d/10-kalango.conf`, updated by zypper |
-| KDE settings, shortcuts, window rules, panel removal, slideshow, lock screen | `apply.sh`, `scripts/kde-shortcut.py` | KDE config files in `~/.config` |
+| KDE settings: theme, colors, icons, cursor, fonts, tiling, borders, blur, lock screen, Konsole, window rules | **kalango OBS package** `kalango-settings` (`packaging/kalango-settings`): defaults for every user in `/etc/xdg/kalango`, which `/etc/profile.d/kalango.sh` reads before openSUSE's `/etc/xdg`; `kalango-apply` writes them into an existing user's config | `/etc/xdg/kalango`; your own `~/.config` still wins |
+| New users' desktop: no Plasma panel, the wallpaper slideshow | the Global Theme's layout script, in `kalango-plasma-theme` | `/usr/share/plasma/look-and-feel/org.kalango.desktop` |
+| Live parts: reloads, shortcuts, default browser, `APP_OPACITY` | `apply.sh`, `scripts/kde-shortcut.py` | KDE config files in `~/.config` |
 
 ## Not shipped
 

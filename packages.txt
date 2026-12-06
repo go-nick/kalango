@@ -30,6 +30,7 @@ kalango-cursors
 kalango-icon-theme
 kalango-kvantum-theme
 kalango-plasma-theme
+kalango-settings
 kalango-sddm-theme
 kalango-shell
 kalango-wallpapers
