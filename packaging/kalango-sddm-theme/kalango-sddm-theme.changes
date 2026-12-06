@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Sun Dec  6 21:29:53 UTC 2026 - Nicholas Paolillo <niku01@gmail.com>
+
+- Filter rpmlint's false positive on rpm's own config dependency
+
+-------------------------------------------------------------------
 Sun Dec  6 21:14:40 UTC 2026 - Nicholas Paolillo <niku01@gmail.com>
 
 - Own SDDM's folders too, as OBS requires
