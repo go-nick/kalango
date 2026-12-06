@@ -10,6 +10,15 @@ zypper lr kalango >/dev/null 2>&1 ||
     sudo zypper ar -f https://download.opensuse.org/repositories/home:/go-nick:/kalango/openSUSE_Tumbleweed/ kalango
 sudo zypper --gpg-auto-import-keys refresh kalango
 
+echo ":: old copies (sudo)"
+# Before they were packages, the login screen and its font were copied in by hand,
+# with a copy of the wallpapers. Removed while no package owns them
+for d in /usr/share/sddm/themes/kalango /usr/share/fonts/kalango; do
+    if [[ -d "$d" ]] && ! rpm -qf "$d" >/dev/null 2>&1; then
+        sudo rm -rf "$d"
+    fi
+done
+
 echo ":: packages (sudo)"
 grep -vE '^\s*(#|$)' "$REPO/packages.txt" | xargs sudo zypper --non-interactive install --no-recommends
 
@@ -53,8 +62,5 @@ echo ":: calendar"
 
 echo ":: zen browser"
 "$REPO/scripts/install-zen.sh"
-
-echo ":: login screen (sudo)"
-"$REPO/scripts/install-login-theme.sh"
 
 "$REPO/apply.sh"

@@ -1,15 +1,16 @@
 # Login screen
 
-kalango's SDDM theme lives in `sddm/kalango`. `scripts/install-login-theme.sh` installs it
-with sudo, because SDDM runs as its own user and can't read `$HOME`. Its wallpapers, cursor
-and font are packages: `kalango-wallpapers`, `kalango-cursors` and openSUSE's JetBrains Mono.
+kalango's SDDM theme is the `kalango-sddm-theme` package (`packaging/kalango-sddm-theme`):
+the theme in `/usr/share/sddm/themes/kalango`, and `/etc/sddm.conf.d/10-kalango.conf`, which
+picks it. It brings its wallpapers, cursor and font, which are packages too:
+`kalango-wallpapers`, `kalango-cursors` and openSUSE's JetBrains Mono.
 
 ## Seeing it
 
 - **Log out to see it.** This machine has autologin on (`DISPLAYMANAGER_AUTOLOGIN` in
   `/etc/sysconfig/displaymanager`), so a reboot skips the login screen. **A reboot doesn't test it.**
-- **Preview:** `sddm-greeter-qt6 --test-mode --theme sddm/kalango`, with `kalango-wallpapers`
-  installed. It takes keyboard focus, so don't type elsewhere.
+- **Preview:** `sddm-greeter-qt6 --test-mode --theme packaging/kalango-sddm-theme`, with
+  `kalango-wallpapers` installed. It takes keyboard focus, so don't type elsewhere.
 
 Test mode only checks how the theme draws. It doesn't match a real logout, so always finish with one:
 
@@ -36,7 +37,7 @@ Both failed only at a real logout (#23):
 Back to the stock login, from a text console (Ctrl+Alt+F3) if needed. The restart ends any open session:
 
 ```
-sudo rm /etc/sddm.conf.d/10-kalango.conf
+sudo zypper rm kalango-sddm-theme
 sudo systemctl restart display-manager
 ```
 

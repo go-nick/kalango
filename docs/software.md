@@ -41,7 +41,7 @@ kalango RPMs that install system-wide defaults (`/usr/share`, `/etc/xdg`, `/etc/
 | App style: Kvantum theme (GPL-3.0, derived from Kvantum's default) | `home/.config/Kvantum` | same under `~` |
 | Global Theme and Plasma style | `home/.local/share/plasma` | same under `~` |
 | Window decoration (Aurorae) | `home/.local/share/aurorae` | same under `~` |
-| Login screen (SDDM theme) | `sddm/kalango`, installed by `scripts/install-login-theme.sh`; wallpapers, cursor and font are packages | `/usr/share/sddm/themes/kalango`, `/etc/sddm.conf.d/10-kalango.conf` |
+| Login screen (SDDM theme) | **kalango OBS package** `kalango-sddm-theme` (`packaging/kalango-sddm-theme`); brings the wallpapers, cursor and font packages | `/usr/share/sddm/themes/kalango`, `/etc/sddm.conf.d/10-kalango.conf`, updated by zypper |
 | KDE settings, shortcuts, window rules, panel removal, slideshow, lock screen | `apply.sh`, `scripts/kde-shortcut.py` | KDE config files in `~/.config` |
 
 ## Not shipped
