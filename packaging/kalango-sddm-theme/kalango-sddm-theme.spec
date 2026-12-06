@@ -40,5 +40,9 @@ install -m 644 %{SOURCE0} %{SOURCE1} %{SOURCE2} %{SOURCE3} %{buildroot}%{_datadi
 install -Dm 644 %{SOURCE4} %{buildroot}%{_sysconfdir}/sddm.conf.d/10-kalango.conf
 
 %files
+# SDDM owns these folders too; folders may have several owners
+%dir %{_datadir}/sddm
+%dir %{_datadir}/sddm/themes
+%dir %{_sysconfdir}/sddm.conf.d
 %{_datadir}/sddm/themes/kalango
 %config(noreplace) %{_sysconfdir}/sddm.conf.d/10-kalango.conf
