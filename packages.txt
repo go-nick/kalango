@@ -21,11 +21,6 @@ kvantum-qt6
 kvantum-manager
 kvantum-themes
 
-# renders the wallpaper and cursor SVGs
-rsvg-convert
-# builds the classic Xcursor files of the kalango cursor theme
-xcursorgen
-
 # dbus-monitor: the top bar follows keyboard layout changes
 dbus-1-tools
 # pw-play: notification sounds
@@ -39,6 +34,7 @@ secret-tool
 xdg-utils
 
 # kalango packages, from the kalango OBS repo (see packaging/)
+kalango-cursors
 kalango-wallpapers
 kde-rounded-corners
 quickshell

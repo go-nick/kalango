@@ -1,8 +1,8 @@
 # Login screen
 
 kalango's SDDM theme lives in `sddm/kalango`. `scripts/install-login-theme.sh` installs it
-with sudo, along with the cursor, because SDDM runs as its own user and can't read `$HOME`.
-Its wallpapers and font are packages: `kalango-wallpapers` and openSUSE's JetBrains Mono.
+with sudo, because SDDM runs as its own user and can't read `$HOME`. Its wallpapers, cursor
+and font are packages: `kalango-wallpapers`, `kalango-cursors` and openSUSE's JetBrains Mono.
 
 ## Seeing it
 

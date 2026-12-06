@@ -44,7 +44,8 @@ echo ":: icons"
 "$REPO/scripts/build-icons.py"
 
 echo ":: cursors"
-"$REPO/scripts/build-cursors.py"
+# They come from the kalango-cursors package now: the old generated copy would hide it
+rm -rf "$HOME/.icons/kalango-cursors"
 
 echo ":: calendar"
 "$REPO/scripts/install-calendar.sh"
