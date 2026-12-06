@@ -13,10 +13,8 @@ meslo-lg-fonts
 hack-fonts
 saja-cascadia-code-fonts
 
-# app style (Kvantum): translucent backgrounds
-kvantum-qt6
+# app style: kalango-kvantum-theme brings Kvantum; its manager, to tweak the theme
 kvantum-manager
-kvantum-themes
 
 # dbus-monitor: the top bar follows keyboard layout changes
 dbus-1-tools
@@ -34,6 +32,7 @@ xdg-utils
 # brings Papirus with it
 kalango-cursors
 kalango-icon-theme
+kalango-kvantum-theme
 kalango-sddm-theme
 kalango-wallpapers
 kde-rounded-corners

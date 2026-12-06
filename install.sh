@@ -53,6 +53,11 @@ echo ":: icons"
 # They come from the kalango-icon-theme package now: the old generated copy would hide it
 rm -rf "$HOME/.local/share/icons/kalango"
 
+echo ":: app style"
+# The Kvantum theme comes from the kalango-kvantum-theme package now: the old copy would
+# hide it (apply.sh makes a personal one again if APP_OPACITY asks for other glass)
+rm -rf "$HOME/.config/Kvantum/kalango"
+
 echo ":: cursors"
 # They come from the kalango-cursors package now: the old generated copy would hide it
 rm -rf "$HOME/.icons/kalango-cursors"
