@@ -2,10 +2,10 @@
 """Build the kalango cursor theme: KDE's Breeze cursors recolored to the palette.
 
 Neon green outline, Void spinner with blue and green arcs. Generated from the
-installed Breeze cursors, so it follows Plasma updates when re-run.
+installed Breeze cursors when the kalango-cursors package builds; OBS rebuilds it
+whenever Breeze's cursors change, so it follows Plasma updates by itself.
 
-Output: ~/.icons/kalango-cursors/ (the cursor tools and libXcursor search ~/.icons,
-not ~/.local/share/icons)
+Usage: build-cursors.py <output folder>
   cursors_scalable/  SVG cursors (Plasma 6 Wayland, sharp at any size)
   cursors/           classic Xcursor files for XWayland apps (needs xcursorgen)
 """
@@ -13,11 +13,12 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
 SRC = Path("/usr/share/icons/breeze_cursors")
-DST = Path.home() / ".icons/kalango-cursors"
+DST = Path(sys.argv[1])
 SIZES = [24, 32, 48, 64, 96]
 
 RECOLOR = [
