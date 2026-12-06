@@ -84,7 +84,10 @@ KWin.TabBoxSwitcher {
                     model: tabBox.model
                     anchors.fill: parent
                     spacing: tabBox.gap
+                    // No dragging with the mouse; the arrow keys still move the selection
+                    // (they'd follow interactive otherwise)
                     interactive: false
+                    keyNavigationEnabled: true
                     // Carousel: keep the selected window centred and slide the list
                     highlightRangeMode: ListView.StrictlyEnforceRange
                     // Fixed numbers, not bound to currentItem: when the window list
