@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Sun Dec  6 23:14:09 UTC 2026 - Nicholas Paolillo <niku01@gmail.com>
+
+- Drop the updater's empty removed-files list, and link duplicated files
+
+-------------------------------------------------------------------
 Sun Dec  6 22:56:39 UTC 2026 - Nicholas Paolillo <niku01@gmail.com>
 
 - Initial package
