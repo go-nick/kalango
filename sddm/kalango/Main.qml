@@ -62,7 +62,7 @@ Rectangle {
     // ── wallpapers, crossfading every 10 minutes ──
     FolderListModel {
         id: wallpapers
-        folder: Qt.resolvedUrl("backgrounds")
+        folder: "file:///usr/share/wallpapers/kalango" // the kalango-wallpapers package
         nameFilters: ["*.png"]
         showDirs: false
     }

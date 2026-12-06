@@ -37,7 +37,8 @@ echo ":: krohnkite"
 "$REPO/scripts/install-krohnkite.sh"
 
 echo ":: wallpapers"
-"$REPO/scripts/install-wallpapers.sh"
+# They come from the kalango-wallpapers package now: the old rendered copies go
+rm -rf "$HOME/.local/share/wallpapers/kalango"
 
 echo ":: icons"
 "$REPO/scripts/build-icons.py"

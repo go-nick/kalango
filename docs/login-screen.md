@@ -1,15 +1,15 @@
 # Login screen
 
 kalango's SDDM theme lives in `sddm/kalango`. `scripts/install-login-theme.sh` installs it
-with sudo, along with the wallpapers, JetBrains Mono and the cursor, because SDDM runs as its
-own user and can't read `$HOME`.
+with sudo, along with the cursor, because SDDM runs as its own user and can't read `$HOME`.
+Its wallpapers and font are packages: `kalango-wallpapers` and openSUSE's JetBrains Mono.
 
 ## Seeing it
 
 - **Log out to see it.** This machine has autologin on (`DISPLAYMANAGER_AUTOLOGIN` in
   `/etc/sysconfig/displaymanager`), so a reboot skips the login screen. **A reboot doesn't test it.**
-- **Preview:** `sddm-greeter-qt6 --test-mode --theme sddm/kalango`, with wallpapers in a
-  `backgrounds/` folder next to `Main.qml`. It takes keyboard focus, so don't type elsewhere.
+- **Preview:** `sddm-greeter-qt6 --test-mode --theme sddm/kalango`, with `kalango-wallpapers`
+  installed. It takes keyboard focus, so don't type elsewhere.
 
 Test mode only checks how the theme draws. It doesn't match a real logout, so always finish with one:
 
