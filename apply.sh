@@ -18,7 +18,7 @@ echo ":: colors"
 plasma-apply-colorscheme kalango >/dev/null
 
 echo ":: icons"
-# Built by scripts/build-icons.py (Papirus-Dark + kalango folders); applies live
+# The kalango-icon-theme package (Papirus-Dark + kalango folders); applies live
 /usr/libexec/plasma-changeicons kalango >/dev/null 2>&1
 
 echo ":: cursor"

@@ -13,9 +13,6 @@ meslo-lg-fonts
 hack-fonts
 saja-cascadia-code-fonts
 
-# icons (kalango folders are generated on top of Papirus-Dark)
-papirus-icon-theme
-
 # app style (Kvantum): translucent backgrounds
 kvantum-qt6
 kvantum-manager
@@ -33,8 +30,10 @@ secret-tool
 # xdg-settings, xdg-mime: set the default browser
 xdg-utils
 
-# kalango packages, from the kalango OBS repo (see packaging/)
+# kalango packages, from the kalango OBS repo (see packaging/). kalango-icon-theme
+# brings Papirus with it
 kalango-cursors
+kalango-icon-theme
 kalango-wallpapers
 kde-rounded-corners
 quickshell
