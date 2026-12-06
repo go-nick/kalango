@@ -34,7 +34,7 @@ Source41:       kalango.csh
 BuildRequires:  kalango-plasma-theme
 BuildRequires:  python3
 # What the settings name. openSUSE wants theme packages required with a version
-Requires:       cascadia-fonts
+Requires:       saja-cascadia-code-fonts
 Requires:       jetbrains-mono-fonts
 Requires:       kalango-cursors
 Requires:       kalango-icon-theme >= 1.0
