@@ -61,7 +61,6 @@ home/        files copied into $HOME (@HOME@ is replaced with your home path)
 apply.sh     the exact KDE config keys kalango owns, written with kwriteconfig6
 install.sh   kalango repo → packages → files → apply.sh
 scripts/     one installer per third-party piece
-sddm/        the kalango login screen theme
 patches/     kalango's changes to Krohnkite
 packages.txt zypper packages
 ```
