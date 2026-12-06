@@ -53,6 +53,16 @@ echo ":: icons"
 # They come from the kalango-icon-theme package now: the old generated copy would hide it
 rm -rf "$HOME/.local/share/icons/kalango"
 
+echo ":: plasma theme"
+# It comes from the kalango-plasma-theme package now: the old copies would hide it
+rm -rf "$HOME/.local/share/aurorae/themes/kalango" \
+    "$HOME/.local/share/plasma/desktoptheme/kalango" \
+    "$HOME/.local/share/plasma/look-and-feel/org.kalango.desktop" \
+    "$HOME/.local/share/kwin/tabbox/kalango" \
+    "$HOME/.local/share/color-schemes/kalango.colors" \
+    "$HOME/.local/share/konsole/kalango.colorscheme" \
+    "$HOME/.local/share/konsole/kalango.profile"
+
 echo ":: app style"
 # The Kvantum theme comes from the kalango-kvantum-theme package now: the old copy would
 # hide it (apply.sh makes a personal one again if APP_OPACITY asks for other glass)

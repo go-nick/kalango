@@ -33,6 +33,7 @@ xdg-utils
 kalango-cursors
 kalango-icon-theme
 kalango-kvantum-theme
+kalango-plasma-theme
 kalango-sddm-theme
 kalango-wallpapers
 kde-rounded-corners
