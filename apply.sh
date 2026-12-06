@@ -75,9 +75,9 @@ ks systemsettings.desktop _launch Meta+,
 ks kalango-keys.desktop _launch Meta+/
 
 echo ":: default browser"
-xdg-settings set default-web-browser zen.desktop
+xdg-settings set default-web-browser zen-browser.desktop
 for mime in text/html application/xhtml+xml x-scheme-handler/http x-scheme-handler/https; do
-    xdg-mime default zen.desktop "$mime"
+    xdg-mime default zen-browser.desktop "$mime"
 done
 
 echo ":: reload"

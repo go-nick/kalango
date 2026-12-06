@@ -23,8 +23,9 @@ Requires:       kalango-wallpapers
 Requires:       kde-rounded-corners
 Requires:       krohnkite
 Requires:       quickshell
-# The terminal
+# The terminal and the browser
 Requires:       waveterm
+Requires:       zen-browser
 # More monospace fonts to switch to with kalango-font, besides JetBrains Mono and Cascadia
 Requires:       fira-code-fonts
 Requires:       hack-fonts
