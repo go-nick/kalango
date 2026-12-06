@@ -19,7 +19,7 @@ the official Tumbleweed repos, so they go straight onto the ISO.
 | Krohnkite + `patches/krohnkite-cross-screen-focus.patch` | 0.9.9.2 | `scripts/install-krohnkite.sh` | `~/.local/share/kwin/scripts` | Tiling (KWin script) |
 | Flight Deck Calendar + `patches/flight-deck-qt612-names.patch` | v1.1.0 | `scripts/install-calendar.sh` | `~/.config/quickshell/kalango-calendar/flightdeck` | Calendar panel, GPL-3.0, kept out of this repo. The patch renames what clashes on Qt 6.12 |
 | Wave Terminal | v0.14.5 | **kalango OBS package** `waveterm` (`packaging/waveterm`), repackaged from the official release RPM | `/opt/Wave`, updated by zypper | Terminal. Runs under XWayland for blur. Includes kalango's theme, defaults, `kalango-wave` and the KWin placement script |
-| Zen Browser | 1.24b | `scripts/install-zen.sh` (official release tarball, checksum pinned) | `~/.local/opt/zen` | Browser, not customized. Not tracked by rpm. Needs an OBS wrapper |
+| Zen Browser | 1.25.1b | **kalango OBS package** `zen-browser` (`packaging/zen-browser`), repackaged from the official release tarball | `/usr/lib64/zen`, updated by zypper (its own updater is off) | Browser, not customized. `scripts/zen-keep-profile.sh` keeps the profile when moving from the old `~/.local/opt/zen` |
 
 ## 3. kalango's own files
 
@@ -34,7 +34,7 @@ kalango RPMs that install system-wide defaults (`/usr/share`, `/etc/xdg`, `/etc/
 | Color scheme, Konsole profile | **kalango OBS package** `kalango-plasma-theme` (`packaging/kalango-plasma-theme`); Konsole at 50% glass, `APP_OPACITY` makes a personal copy with another value | `/usr/share/color-schemes`, `/usr/share/konsole`, updated by zypper |
 | Tools: `kalango-font`, `kalango-keys` | **kalango OBS package** `kalango-shell` (`packaging/kalango-shell`) | `/usr/bin`, `/usr/share/kalango`; starred shortcuts in `~/.config/kalango` |
 | Tool: `kalango-calendar` | `home/.local/bin` | same under `~` |
-| Launchers, autostart | **kalango OBS package** `kalango-shell` (`packaging/kalango-shell`) (launcher, hints, keys, the shell at login); the calendar's and Zen's stay in `home/.local/share/applications` | `/usr/share/applications`, `/etc/xdg/autostart` |
+| Launchers, autostart | **kalango OBS package** `kalango-shell` (`packaging/kalango-shell`) (launcher, hints, keys, the shell at login); the calendar's stays in `home/.local/share/applications` | `/usr/share/applications`, `/etc/xdg/autostart` |
 | Notification server (D-Bus service) | `home/.local/share/dbus-1/services`: a user service beats Plasma's, a system one wouldn't (#45) | same under `~` |
 | Notification server auto-start (D-Bus, overrides Plasma's) | `home/.local/share/dbus-1/services` | same under `~` |
 | Wallpapers (24 drawings) | **kalango OBS package** `kalango-wallpapers` (`packaging/kalango-wallpapers`): SVGs rendered at build time; drop a file in and merge to add one | `/usr/share/wallpapers/kalango` (4K PNG), updated by zypper |

@@ -92,6 +92,11 @@ echo ":: calendar"
 "$REPO/scripts/install-calendar.sh"
 
 echo ":: zen browser"
-"$REPO/scripts/install-zen.sh"
+# It comes from the zen-browser package now. First the package's Zen gets your profile
+# (it would make a new, empty one otherwise), then the old copy goes. If Zen is open,
+# this waits for another run
+if [[ -d "$HOME/.local/opt/zen" ]] && "$REPO/scripts/zen-keep-profile.sh"; then
+    rm -rf "$HOME/.local/opt/zen" "$HOME/.local/share/applications/zen.desktop"
+fi
 
 "$REPO/apply.sh"
