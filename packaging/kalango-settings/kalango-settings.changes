@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Sun Dec  6 21:56:50 UTC 2026 - Nicholas Paolillo <niku01@gmail.com>
+
+- Require saja-cascadia-code-fonts, the package's real name
+
+-------------------------------------------------------------------
+Sun Dec  6 21:55:07 UTC 2026 - Nicholas Paolillo <niku01@gmail.com>
+
+- Require the theme packages with a version, as rpmlint wants
+
+-------------------------------------------------------------------
 Sun Dec  6 21:47:34 UTC 2026 - Nicholas Paolillo <niku01@gmail.com>
 
 - Initial package
