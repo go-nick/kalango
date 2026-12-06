@@ -39,10 +39,6 @@ echo ":: fonts"
 # Applies the font live; it's already in the settings
 kalango-font "JetBrains Mono" 10 >/dev/null
 
-echo ":: open/close animation"
-# Scale zooms new windows; kalango shell surfaces should only fade (see script)
-"$(dirname "$0")/scripts/kwin-scale-fade-only.sh"
-
 echo ":: desktop"
 # New users get this from the Global Theme's layout; a running desktop needs it live.
 # The kalango top bar (Quickshell) replaces Plasma's panels: bring one back any time,

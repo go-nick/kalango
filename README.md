@@ -74,10 +74,6 @@ borders show after you log out and back in. If `zypper dup` offers to remove
 `kde-rounded-corners`, the rebuild for a brand-new KWin isn't published yet: cancel and update
 a bit later.
 
-`scripts/kwin-scale-fade-only.sh` keeps a patched copy of KWin's Scale animation so the
-launcher fades instead of zooming. Re-run it after a Plasma update so the copy tracks upstream;
-it stops with an error if upstream changed too much to patch.
-
 ## Upstream projects
 
 - [Krohnkite](https://github.com/anametologin/krohnkite) 0.9.9.2
