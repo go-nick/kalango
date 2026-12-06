@@ -1,9 +1,17 @@
 # Packages kalango needs, installed by install.sh with zypper: official openSUSE ones
 # first, kalango's own from its OBS repo at the end
 
-# fonts
+# fonts: JetBrains Mono is the OS font; the others are offered by kalango-font.
+# Icons come from the Nerd Font symbols, through fontconfig
 inter-fonts
 nerdfonts-symbolsonly-fonts
+jetbrains-mono-fonts
+fira-code-fonts
+ibm-plex-mono-fonts
+iosevka-fonts
+meslo-lg-fonts
+hack-fonts
+saja-cascadia-code-fonts
 
 # icons (kalango folders are generated on top of Papirus-Dark)
 papirus-icon-theme
