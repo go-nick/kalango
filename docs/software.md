@@ -6,9 +6,9 @@ on OBS (see kalango's packaging rule in the README).
 
 ## 1. Official openSUSE packages
 
-Listed in [`packages.txt`](../packages.txt) and installed by `install.sh` with zypper.
-Already RPMs from the official Tumbleweed repos, so they go straight onto the ISO.
-Build tools in that list are only needed until the pieces in group 2 ship as RPMs.
+Required by the `kalango` package ([`packaging/kalango`](../packaging/kalango/kalango.spec)),
+directly or through kalango's other packages, and installed with it. Already RPMs from
+the official Tumbleweed repos, so they go straight onto the ISO.
 
 ## 2. Built or downloaded by kalango (needs OBS packaging)
 
