@@ -50,11 +50,18 @@ KWin.TabBoxSwitcher {
         x: screenGeometry.x + (Application.layoutDirection === Qt.RightToLeft ? screenGeometry.width - width : 0)
         y: screenGeometry.y
 
-        mainItem: Rectangle {
+        // Focus scopes all the way down to the list, so the keys KWin forwards
+        // (the arrows) reach it, as in KDE's Sidebar
+        mainItem: FocusScope {
             id: panel
             width: tabBox.panelWidth
             height: tabBox.screenGeometry.height
-            color: tabBox.panelColor
+            focus: true
+
+            Rectangle {
+                anchors.fill: parent
+                color: tabBox.panelColor
+            }
 
             // Thin neon edge on the screen side away from the wall
             Rectangle {
@@ -68,7 +75,7 @@ KWin.TabBoxSwitcher {
                 color: Qt.rgba(0.24, 1, 0.6, 0.35)
             }
 
-            Item {
+            FocusScope {
                 id: dialogMainItem
                 anchors.fill: parent
                 anchors.margins: tabBox.gap
