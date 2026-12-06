@@ -11,7 +11,7 @@ kw kdeglobals KDE LookAndFeelPackage org.kalango.desktop
 plasma-apply-desktoptheme kalango >/dev/null
 kw kwinrc org.kde.kdecoration2 library org.kde.kwin.aurorae
 kw kwinrc org.kde.kdecoration2 theme __aurorae__svg__kalango
-# Alt+Tab: kalango's switcher (home/.local/share/kwin/tabbox/kalango), a vertical carousel
+# Alt+Tab: kalango's switcher (the kalango-plasma-theme package), a vertical carousel
 kw kwinrc TabBox LayoutName kalango
 
 echo ":: colors"
@@ -37,10 +37,11 @@ if [[ $APP_OPACITY != 50 ]]; then
     mkdir -p "$HOME/.config/Kvantum/kalango"
     cp /usr/share/Kvantum/kalango/* "$HOME/.config/Kvantum/kalango/"
     sed -i "s/^reduce_window_opacity=.*/reduce_window_opacity=$((100 - APP_OPACITY))/" "$HOME/.config/Kvantum/kalango/kalango.kvconfig"
+    install -Dm 644 /usr/share/konsole/kalango.colorscheme "$HOME/.local/share/konsole/kalango.colorscheme"
+    kw "$HOME/.local/share/konsole/kalango.colorscheme" General Opacity "$(awk "BEGIN { print $APP_OPACITY / 100 }")"
 else
-    rm -rf "$HOME/.config/Kvantum/kalango"
+    rm -rf "$HOME/.config/Kvantum/kalango" "$HOME/.local/share/konsole/kalango.colorscheme"
 fi
-kw "$HOME/.local/share/konsole/kalango.colorscheme" General Opacity "$(awk "BEGIN { print $APP_OPACITY / 100 }")"
 dbus-send --session --type=signal /KGlobalSettings org.kde.KGlobalSettings.notifyChange int32:2 int32:0
 
 echo ":: fonts"
