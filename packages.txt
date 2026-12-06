@@ -39,6 +39,7 @@ secret-tool
 xdg-utils
 
 # kalango packages, from the kalango OBS repo (see packaging/)
+kalango-wallpapers
 kde-rounded-corners
 quickshell
 waveterm

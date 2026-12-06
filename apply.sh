@@ -93,9 +93,9 @@ busctl --user call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DB
 
 echo ":: wallpapers"
 # Plasma's slideshow crossfades between the kalango wallpapers on every monitor
-# (PNGs rendered by scripts/install-wallpapers.sh). FillMode 2 = crop to fill,
-# so the portrait monitor gets the centre of each drawing.
-WALLS="$HOME/.local/share/wallpapers/kalango"
+# (the kalango-wallpapers package; new ones join by themselves). FillMode 2 = crop
+# to fill, so the portrait monitor gets the centre of each drawing.
+WALLS=/usr/share/wallpapers/kalango
 qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "
     desktops().forEach(d => {
         d.wallpaperPlugin = 'org.kde.slideshow';

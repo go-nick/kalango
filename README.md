@@ -63,7 +63,6 @@ install.sh   kalango repo → packages → files → apply.sh
 scripts/     one installer per third-party piece
 sddm/        the kalango login screen theme
 patches/     kalango's changes to Krohnkite
-wallpapers/  wallpaper sources (SVG), rendered to 4K PNGs at install
 packages.txt zypper packages
 ```
 
