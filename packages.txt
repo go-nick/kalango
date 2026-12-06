@@ -16,10 +16,6 @@ saja-cascadia-code-fonts
 # app style: kalango-kvantum-theme brings Kvantum; its manager, to tweak the theme
 kvantum-manager
 
-# dbus-monitor: the top bar follows keyboard layout changes
-dbus-1-tools
-# pw-play: notification sounds
-pipewire-tools
 
 # calendar (Flight Deck): runs its backend, keeps sign-in tokens in the keyring
 python3
@@ -35,7 +31,7 @@ kalango-icon-theme
 kalango-kvantum-theme
 kalango-plasma-theme
 kalango-sddm-theme
+kalango-shell
 kalango-wallpapers
 kde-rounded-corners
-quickshell
 waveterm
