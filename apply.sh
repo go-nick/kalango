@@ -36,7 +36,7 @@ kw "$HOME/.local/share/konsole/kalango.colorscheme" General Opacity "$(awk "BEGI
 dbus-send --session --type=signal /KGlobalSettings org.kde.KGlobalSettings.notifyChange int32:2 int32:0
 
 echo ":: fonts"
-"$HOME/.local/bin/kalango-font" "JetBrainsMono Nerd Font" 10 >/dev/null
+"$HOME/.local/bin/kalango-font" "JetBrains Mono" 10 >/dev/null
 kw kdeglobals General XftAntialias true
 kw kdeglobals General XftHintStyle hintslight
 kw kdeglobals General XftSubPixel rgb

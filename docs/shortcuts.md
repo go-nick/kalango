@@ -75,7 +75,7 @@ Directional focus only moves if a window exists on that side.
 | Command | What it does |
 |---|---|
 | `kalango-keys` | Same shortcut list in the terminal (`kalango-keys --print \| grep Tiling`) |
-| `kalango-font` | Pick a Nerd Font for the whole UI (live). `kalango-font "GeistMono Nerd Font" 11` sets one directly |
+| `kalango-font` | Pick a monospace font for the whole UI (live). `kalango-font "Iosevka" 11` sets one directly |
 
 ## Where to tweak things
 

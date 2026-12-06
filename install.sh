@@ -28,7 +28,10 @@ done
 kbuildsycoca6 >/dev/null 2>&1 || true
 
 echo ":: fonts"
-"$REPO/scripts/install-fonts.sh"
+# They come from openSUSE now: the Nerd Font copies the old download left behind
+# would show up twice in kalango-font
+rm -rf "$HOME/.local/share/fonts/NerdFonts"
+fc-cache -f >/dev/null
 
 echo ":: krohnkite"
 "$REPO/scripts/install-krohnkite.sh"

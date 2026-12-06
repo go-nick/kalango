@@ -9,7 +9,7 @@ import Qt.labs.folderlistmodel
 Rectangle {
     id: root
 
-    readonly property string font_: "JetBrainsMono Nerd Font"
+    readonly property string font_: "JetBrains Mono"
     readonly property color neon: "#3DFF9A"
     readonly property color pine: "#0C322C"
     readonly property color solar: "#FFD23F"

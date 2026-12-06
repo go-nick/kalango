@@ -20,7 +20,7 @@ Window {
     readonly property color cYellow: "#FFD23F"
     readonly property color cText: "#E6F1EC"
     readonly property color cMuted: "#7A8C85"
-    readonly property string mono: "JetBrainsMono Nerd Font"
+    readonly property string mono: "JetBrains Mono"
 
     readonly property var payload: {
         const args = Qt.application.arguments;
