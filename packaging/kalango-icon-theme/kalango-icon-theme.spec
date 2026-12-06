@@ -15,8 +15,9 @@ Source0:        build-icons.py
 BuildRequires:  fdupes
 BuildRequires:  papirus-icon-theme
 BuildRequires:  python3
-# The icons kalango doesn't redraw come from Papirus-Dark
-Requires:       papirus-icon-theme
+# The icons kalango doesn't redraw come from Papirus-Dark, at least as new as the
+# one the theme was built from
+%requires_ge    papirus-icon-theme
 BuildArch:      noarch
 
 %description
