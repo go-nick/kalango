@@ -26,6 +26,7 @@ Source3:        policies.json
 BuildRequires:  hicolor-icon-theme
 # rpmlint checks the launcher entry with desktop-file-validate, from this package
 BuildRequires:  desktop-file-utils
+BuildRequires:  fdupes
 ExclusiveArch:  x86_64
 
 %description
@@ -44,7 +45,9 @@ cp -a . %{buildroot}%{_libdir}/zen/
 rm %{buildroot}%{_libdir}/zen/LICENSE
 # Updates come from zypper; Zen's updater would fight it
 install -Dm644 %{SOURCE3} %{buildroot}%{_libdir}/zen/distribution/policies.json
-rm -f %{buildroot}%{_libdir}/zen/updater %{buildroot}%{_libdir}/zen/updater.ini %{buildroot}%{_libdir}/zen/update-settings.ini
+# The updater's own files, and the empty list it keeps of files it removed
+rm -f %{buildroot}%{_libdir}/zen/updater %{buildroot}%{_libdir}/zen/updater.ini \
+      %{buildroot}%{_libdir}/zen/update-settings.ini %{buildroot}%{_libdir}/zen/removed-files
 install -d %{buildroot}%{_bindir}
 ln -s ../%{_lib}/zen/zen %{buildroot}%{_bindir}/zen
 install -Dm644 %{SOURCE2} %{buildroot}%{_datadir}/applications/zen-browser.desktop
@@ -52,6 +55,8 @@ for s in 16 32 48 64 128; do
     install -Dm644 browser/chrome/icons/default/default$s.png \
         %{buildroot}%{_datadir}/icons/hicolor/${s}x${s}/apps/zen-browser.png
 done
+# The release ships some files twice: link the copies
+%fdupes %{buildroot}%{_libdir}/zen
 
 %files
 %license LICENSE
