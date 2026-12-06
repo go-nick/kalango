@@ -43,7 +43,7 @@ Scope {
             exclusiveZone: 0
             color: "transparent"
             WlrLayershell.layer: WlrLayer.Overlay
-            WlrLayershell.namespace: "kalango-notification-list"
+            WlrLayershell.namespace: "utility"
             // Modal while open, so Esc works right away
             WlrLayershell.keyboardFocus: Notifications.listOpen ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
