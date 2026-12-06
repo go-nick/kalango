@@ -28,10 +28,18 @@ plasma-apply-cursortheme kalango-cursors >/dev/null
 echo ":: app style"
 # Kvantum replaces Breeze as the style of every Qt app. Back to Breeze:
 # kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle Breeze
-# Glass: how solid app backgrounds are, in one place for every app (Kvantum and Konsole)
+# Glass: how solid app backgrounds are, in one place for every app (Kvantum and Konsole).
+# The theme packages ship 50; another value makes personal copies of the two themes,
+# which take precedence over the packages'
 APP_OPACITY=50
 kw kdeglobals KDE widgetStyle kvantum
-sed -i "s/^reduce_window_opacity=.*/reduce_window_opacity=$((100 - APP_OPACITY))/" "$HOME/.config/Kvantum/kalango/kalango.kvconfig"
+if [[ $APP_OPACITY != 50 ]]; then
+    mkdir -p "$HOME/.config/Kvantum/kalango"
+    cp /usr/share/Kvantum/kalango/* "$HOME/.config/Kvantum/kalango/"
+    sed -i "s/^reduce_window_opacity=.*/reduce_window_opacity=$((100 - APP_OPACITY))/" "$HOME/.config/Kvantum/kalango/kalango.kvconfig"
+else
+    rm -rf "$HOME/.config/Kvantum/kalango"
+fi
 kw "$HOME/.local/share/konsole/kalango.colorscheme" General Opacity "$(awk "BEGIN { print $APP_OPACITY / 100 }")"
 dbus-send --session --type=signal /KGlobalSettings org.kde.KGlobalSettings.notifyChange int32:2 int32:0
 
