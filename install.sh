@@ -31,7 +31,10 @@ echo ":: fonts"
 "$REPO/scripts/install-fonts.sh"
 
 echo ":: krohnkite"
-"$REPO/scripts/install-krohnkite.sh"
+# It comes from openSUSE now: an older copy in the home folder would hide it
+if [[ -d "$HOME/.local/share/kwin/scripts/krohnkite" ]]; then
+    kpackagetool6 -t KWin/Script -r krohnkite
+fi
 
 echo ":: wallpapers"
 "$REPO/scripts/install-wallpapers.sh"

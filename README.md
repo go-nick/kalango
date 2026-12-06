@@ -25,7 +25,7 @@ Gradient: `#2E6BFF → #3DFF9A`, left to right.
 |---|---|
 | **kalango color scheme** | Flat dark KDE colors from the palette |
 | **Nerd Fonts + `kalango-font`** | JetBrains Mono as the OS font, with `->` ligatures. 11 more monospace Nerd Fonts and a live font switcher |
-| **Krohnkite** (patched) | Auto-tiling, 10px gaps, borderless tiles; Meta+H/J/K/L focus also crosses monitors |
+| **Krohnkite** | Auto-tiling, 10px gaps, borderless tiles; Meta+H/J/K/L focus also crosses monitors |
 | **KDE-Rounded-Corners** (patched) | 2px gradient border that slowly rotates on the active window |
 | **kalango Konsole** | Translucent, blurred terminal with palette ANSI colors |
 | **Kalango Keys** (`Meta+/`) | Popup that searches every shortcut, with favorites pinned on top |
@@ -59,10 +59,10 @@ Re-apply only the KDE settings (no downloads, no sudo): `./apply.sh`
 ```
 home/        files copied into $HOME (@HOME@ is replaced with your home path)
 apply.sh     the exact KDE config keys kalango owns, written with kwriteconfig6
-install.sh   kalango repo → packages → files → fonts → krohnkite → apply.sh
+install.sh   kalango repo → packages → files → fonts → apply.sh
 scripts/     one installer per third-party piece
 sddm/        the kalango login screen theme
-patches/     kalango's changes to Krohnkite
+patches/     kalango's changes to third-party software
 wallpapers/  wallpaper sources (SVG), rendered to 4K PNGs at install
 packages.txt zypper packages
 ```
@@ -81,6 +81,6 @@ it stops with an error if upstream changed too much to patch.
 
 ## Upstream projects
 
-- [Krohnkite](https://github.com/anametologin/krohnkite) 0.9.9.2
+- [Krohnkite](https://codeberg.org/anametologin/Krohnkite), from openSUSE
 - [KDE-Rounded-Corners](https://github.com/matinlotfali/KDE-Rounded-Corners) v0.11.0
 - [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts)

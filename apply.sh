@@ -50,6 +50,9 @@ kw kwinrc Script-krohnkite noTileBorder true
 kw kwinrc Script-krohnkite floatingTitle "Kalango Keys"
 # Monocle fills the tiling area (gaps, bar, border stay); F11 is the real fullscreen
 kw kwinrc Script-krohnkite monocleMaximize false
+# Meta+H/J/K/L cross to the next monitor (Krohnkite's default), but stop at the
+# last one instead of switching virtual desktops
+kw kwinrc Script-krohnkite focusMoveVDesktopsNormal false
 # KWin's own edge snapping fights the tiler
 kw kwinrc Windows ElectricBorderMaximize false
 kw kwinrc Windows ElectricBorderTiling false

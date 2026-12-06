@@ -16,7 +16,6 @@ Build tools in that list are only needed until the pieces in group 2 ship as RPM
 |---|---|---|---|---|
 | Quickshell | v0.3.2 | **kalango OBS package** `quickshell` (`packaging/quickshell`), built from source | `/usr/bin/qs`, updated by zypper | Top bar, launcher and notification server. Uses Qt's private API: the package requires the exact Qt it was built with, and OBS rebuilds it when Qt changes |
 | KDE-Rounded-Corners + `kde-rounded-corners-spin-gradient.patch` | v0.11.0 | **kalango OBS package** `kde-rounded-corners` (`packaging/kde-rounded-corners`), built from source | `/usr`, updated by zypper | Window borders. Requires the exact KWin it was built for; OBS rebuilds it when KWin changes |
-| Krohnkite + `patches/krohnkite-cross-screen-focus.patch` | 0.9.9.2 | `scripts/install-krohnkite.sh` | `~/.local/share/kwin/scripts` | Tiling (KWin script) |
 | Nerd Fonts (12 monospace families) | latest release, **unpinned** | `scripts/install-fonts.sh` | `~/.local/share/fonts/NerdFonts` | Pin a version when packaging; check which already exist in openSUSE repos |
 | KWin Scale effect, kalango copy | follows installed KWin | `scripts/kwin-scale-fade-only.sh` | `~/.local/share/kwin/effects/scale` | Launcher fades instead of zooming. Becomes a patch or goes away (#6) |
 | Flight Deck Calendar + `patches/flight-deck-qt612-names.patch` | v1.1.0 | `scripts/install-calendar.sh` | `~/.config/quickshell/kalango-calendar/flightdeck` | Calendar panel, GPL-3.0, kept out of this repo. The patch renames what clashes on Qt 6.12 |
