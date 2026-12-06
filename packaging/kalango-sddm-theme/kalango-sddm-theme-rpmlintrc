@@ -1,0 +1,4 @@
+# rpm requires config(kalango-sddm-theme) = <version> by itself, for the %config file.
+# It is versioned, but marked as a config dependency too, and rpmlint's check for
+# theme packages only takes a plain "=": a false positive.
+addFilter("branding-requires-unversioned config\(kalango-sddm-theme\)")
