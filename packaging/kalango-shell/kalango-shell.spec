@@ -33,6 +33,8 @@ Source30:       kalango-launcher.desktop
 Source31:       kalango-hints.desktop
 Source32:       kalango-keys.desktop
 Source33:       kalango-shell-autostart.desktop
+# rpmlint checks the launchers with desktop-file-validate, from this package
+BuildRequires:  desktop-file-utils
 Requires:       quickshell
 # dbus-monitor: the top bar follows keyboard layout changes
 Requires:       dbus-1-tools

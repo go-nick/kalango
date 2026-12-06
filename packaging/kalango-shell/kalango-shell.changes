@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Sun Dec  6 21:43:51 UTC 2026 - Nicholas Paolillo <niku01@gmail.com>
+
+- Have desktop-file-validate in the build, for rpmlint's launcher check
+
+-------------------------------------------------------------------
 Sun Dec  6 21:39:09 UTC 2026 - Nicholas Paolillo <niku01@gmail.com>
 
 - Initial package
