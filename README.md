@@ -54,6 +54,10 @@ Then log out and back in once.
 
 Re-apply only the KDE settings (no downloads, no sudo): `./apply.sh`
 
+## Roadmap
+
+What comes next, in order, from the logout test to the ISO: [docs/roadmap.md](docs/roadmap.md).
+
 ## Layout
 
 ```
