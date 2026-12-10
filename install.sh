@@ -43,7 +43,10 @@ rm -rf "$HOME/.local/share/fonts/NerdFonts" "$HOME/.config/fontconfig/conf.d/60-
 fc-cache -f >/dev/null
 
 echo ":: krohnkite"
-"$REPO/scripts/install-krohnkite.sh"
+# It comes from openSUSE now: an older copy in the home folder would hide it
+if [[ -d "$HOME/.local/share/kwin/scripts/krohnkite" ]]; then
+    kpackagetool6 -t KWin/Script -r krohnkite
+fi
 
 echo ":: wallpapers"
 # They come from the kalango-wallpapers package now: the old rendered copies go

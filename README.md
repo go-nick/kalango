@@ -25,7 +25,7 @@ Gradient: `#2E6BFF → #3DFF9A`, left to right.
 |---|---|
 | **kalango color scheme** | Flat dark KDE colors from the palette |
 | **Fonts + `kalango-font`** | JetBrains Mono as the OS font, with `->` ligatures; Fira Code, IBM Plex Mono, Iosevka, Meslo, Hack and Cascadia Code to switch to live. All openSUSE packages; icons from the Nerd Font symbols |
-| **Krohnkite** (patched) | Auto-tiling, 10px gaps, borderless tiles; Meta+H/J/K/L focus also crosses monitors |
+| **Krohnkite** | Auto-tiling, 10px gaps, borderless tiles; Meta+H/J/K/L focus also crosses monitors |
 | **KDE-Rounded-Corners** (patched) | 2px gradient border that slowly rotates on the active window |
 | **kalango Konsole** | Translucent, blurred terminal with palette ANSI colors |
 | **Kalango Keys** (`Meta+/`) | Popup that searches every shortcut, with favorites pinned on top |
@@ -67,7 +67,7 @@ apply.sh     puts kalango's settings (kalango-settings) in your config, then rel
 install.sh   kalango repo → the kalango package → files → apply.sh
 packaging/   kalango's packages, built on OBS; packaging/kalango installs them all
 scripts/     one installer per third-party piece
-patches/     kalango's changes to Krohnkite
+patches/     kalango's changes to third-party software
 ```
 
 ## After a Plasma update
@@ -80,5 +80,5 @@ a bit later.
 
 ## Upstream projects
 
-- [Krohnkite](https://github.com/anametologin/krohnkite) 0.9.9.2
+- [Krohnkite](https://codeberg.org/anametologin/Krohnkite), from openSUSE
 - [KDE-Rounded-Corners](https://github.com/matinlotfali/KDE-Rounded-Corners) v0.11.0
