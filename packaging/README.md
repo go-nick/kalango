@@ -37,7 +37,8 @@ Run inside `packaging/` (or `make -C packaging ...` from the repo root):
 5. `make status PKG=<name>` until it says `succeeded`
 
 For every later change: edit, `make changes PKG=<name> MSG="..."`, merge. OBS rebuilds
-by itself.
+by itself. Adding a wallpaper to `kalango-wallpapers` needs no `.changes` entry: drop
+the file in and merge (see its README).
 
 ## Targets
 

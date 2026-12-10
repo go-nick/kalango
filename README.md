@@ -24,7 +24,7 @@ Gradient: `#2E6BFF → #3DFF9A`, left to right.
 | Piece | What it does |
 |---|---|
 | **kalango color scheme** | Flat dark KDE colors from the palette |
-| **Nerd Fonts + `kalango-font`** | JetBrains Mono as the OS font, with `->` ligatures. 11 more monospace Nerd Fonts and a live font switcher |
+| **Fonts + `kalango-font`** | JetBrains Mono as the OS font, with `->` ligatures; Fira Code, IBM Plex Mono, Iosevka, Meslo, Hack and Cascadia Code to switch to live. All openSUSE packages; icons from the Nerd Font symbols |
 | **Krohnkite** | Auto-tiling, 10px gaps, borderless tiles; Meta+H/J/K/L focus also crosses monitors |
 | **KDE-Rounded-Corners** (patched) | 2px gradient border that slowly rotates on the active window |
 | **kalango Konsole** | Translucent, blurred terminal with palette ANSI colors |
@@ -35,7 +35,7 @@ Gradient: `#2E6BFF → #3DFF9A`, left to right.
 | **Icons and cursor** | Papirus-Dark with kalango's own neon folders and interface icons; Breeze cursor with a neon outline |
 | **Wallpapers** | 24 original drawings (calango, scales, trails, cerrado), crossfading every 10 minutes on every monitor |
 | **Login and lock screen** | kalango SDDM theme with a card and the window border (see [docs/login-screen.md](docs/login-screen.md)); the lock screen crossfades the wallpapers |
-| **App style** | Kvantum theme: glass backgrounds, neon selection, gradient scrollbars. `APP_OPACITY` in `apply.sh` sets the opacity |
+| **App style** | Kvantum theme: glass backgrounds, neon selection, gradient scrollbars. 50% glass; `APP_OPACITY` in `apply.sh` sets another |
 | **kalango in System Settings** | Global Theme, Colors, Plasma Style and Window Decorations all under the kalango name |
 | **KRunner** (`Alt+Space`) | Search apps, files, settings, math |
 
@@ -54,17 +54,20 @@ Then log out and back in once.
 
 Re-apply only the KDE settings (no downloads, no sudo): `./apply.sh`
 
+## Roadmap
+
+What comes next, in order, from the logout test to the ISO: [docs/roadmap.md](docs/roadmap.md).
+
 ## Layout
 
 ```
 home/        files copied into $HOME (@HOME@ is replaced with your home path)
-apply.sh     the exact KDE config keys kalango owns, written with kwriteconfig6
-install.sh   kalango repo → packages → files → fonts → apply.sh
+apply.sh     puts kalango's settings (kalango-settings) in your config, then reloads live:
+             shortcuts, default browser, APP_OPACITY
+install.sh   kalango repo → the kalango package → files → apply.sh
+packaging/   kalango's packages, built on OBS; packaging/kalango installs them all
 scripts/     one installer per third-party piece
-sddm/        the kalango login screen theme
 patches/     kalango's changes to third-party software
-wallpapers/  wallpaper sources (SVG), rendered to 4K PNGs at install
-packages.txt zypper packages
 ```
 
 ## After a Plasma update
@@ -75,12 +78,7 @@ borders show after you log out and back in. If `zypper dup` offers to remove
 `kde-rounded-corners`, the rebuild for a brand-new KWin isn't published yet: cancel and update
 a bit later.
 
-`scripts/kwin-scale-fade-only.sh` keeps a patched copy of KWin's Scale animation so the
-launcher fades instead of zooming. Re-run it after a Plasma update so the copy tracks upstream;
-it stops with an error if upstream changed too much to patch.
-
 ## Upstream projects
 
 - [Krohnkite](https://codeberg.org/anametologin/Krohnkite), from openSUSE
 - [KDE-Rounded-Corners](https://github.com/matinlotfali/KDE-Rounded-Corners) v0.11.0
-- [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts)

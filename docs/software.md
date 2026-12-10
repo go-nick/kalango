@@ -6,9 +6,9 @@ on OBS (see kalango's packaging rule in the README).
 
 ## 1. Official openSUSE packages
 
-Listed in [`packages.txt`](../packages.txt) and installed by `install.sh` with zypper.
-Already RPMs from the official Tumbleweed repos, so they go straight onto the ISO.
-Build tools in that list are only needed until the pieces in group 2 ship as RPMs.
+Required by the `kalango` package ([`packaging/kalango`](../packaging/kalango/kalango.spec)),
+directly or through kalango's other packages, and installed with it. Already RPMs from
+the official Tumbleweed repos, so they go straight onto the ISO.
 
 ## 2. Built or downloaded by kalango (needs OBS packaging)
 
@@ -16,11 +16,9 @@ Build tools in that list are only needed until the pieces in group 2 ship as RPM
 |---|---|---|---|---|
 | Quickshell | v0.3.2 | **kalango OBS package** `quickshell` (`packaging/quickshell`), built from source | `/usr/bin/qs`, updated by zypper | Top bar, launcher and notification server. Uses Qt's private API: the package requires the exact Qt it was built with, and OBS rebuilds it when Qt changes |
 | KDE-Rounded-Corners + `kde-rounded-corners-spin-gradient.patch` | v0.11.0 | **kalango OBS package** `kde-rounded-corners` (`packaging/kde-rounded-corners`), built from source | `/usr`, updated by zypper | Window borders. Requires the exact KWin it was built for; OBS rebuilds it when KWin changes |
-| Nerd Fonts (12 monospace families) | latest release, **unpinned** | `scripts/install-fonts.sh` | `~/.local/share/fonts/NerdFonts` | Pin a version when packaging; check which already exist in openSUSE repos |
-| KWin Scale effect, kalango copy | follows installed KWin | `scripts/kwin-scale-fade-only.sh` | `~/.local/share/kwin/effects/scale` | Launcher fades instead of zooming. Becomes a patch or goes away (#6) |
 | Flight Deck Calendar + `patches/flight-deck-qt612-names.patch` | v1.1.0 | `scripts/install-calendar.sh` | `~/.config/quickshell/kalango-calendar/flightdeck` | Calendar panel, GPL-3.0, kept out of this repo. The patch renames what clashes on Qt 6.12 |
 | Wave Terminal | v0.14.5 | **kalango OBS package** `waveterm` (`packaging/waveterm`), repackaged from the official release RPM | `/opt/Wave`, updated by zypper | Terminal. Runs under XWayland for blur. Includes kalango's theme, defaults, `kalango-wave` and the KWin placement script |
-| Zen Browser | 1.24b | `scripts/install-zen.sh` (official release tarball, checksum pinned) | `~/.local/opt/zen` | Browser, not customized. Not tracked by rpm. Needs an OBS wrapper |
+| Zen Browser | 1.25.1b | **kalango OBS package** `zen-browser` (`packaging/zen-browser`), repackaged from the official release tarball | `/usr/lib64/zen`, updated by zypper (its own updater is off) | Browser, not customized. `scripts/zen-keep-profile.sh` keeps the profile when moving from the old `~/.local/opt/zen` |
 
 ## 3. kalango's own files
 
@@ -29,20 +27,26 @@ kalango RPMs that install system-wide defaults (`/usr/share`, `/etc/xdg`, `/etc/
 
 | What | Source | Installed to |
 |---|---|---|
-| Quickshell config (top bar, launcher, notifications) and calendar app | `home/.config/quickshell/kalango/`, `home/.config/quickshell/kalango-calendar/` | same under `~` |
-| OS font: JetBrains Mono for generic font requests | `home/.config/fontconfig/conf.d` | same under `~` |
-| Color scheme, Konsole profile | `home/.local/share/color-schemes`, `home/.local/share/konsole` | same under `~` |
-| Tools: `kalango-font`, `kalango-keys`, `kalango-calendar` | `home/.local/bin`, `home/.local/share/kalango`, `home/.config/kalango` | same under `~` |
-| Launchers, autostart | `home/.local/share/applications`, `home/.config/autostart` | same under `~` |
+| Quickshell config (top bar, launcher, notifications) | **kalango OBS package** `kalango-shell` (`packaging/kalango-shell`); a copy or link in `~/.config/quickshell/kalango` takes precedence, for development | `/etc/xdg/quickshell/kalango`, updated by zypper |
+| Calendar app | `home/.config/quickshell/kalango-calendar/` | same under `~` |
+| OS font: JetBrains Mono, then icons and braille | **kalango OBS package** `kalango-settings` (`packaging/kalango-settings`) | `/usr/share/fontconfig/conf.avail`, enabled in `/etc/fonts/conf.d` |
+| Color scheme, Konsole profile | **kalango OBS package** `kalango-plasma-theme` (`packaging/kalango-plasma-theme`); Konsole at 50% glass, `APP_OPACITY` makes a personal copy with another value | `/usr/share/color-schemes`, `/usr/share/konsole`, updated by zypper |
+| Tools: `kalango-font`, `kalango-keys` | **kalango OBS package** `kalango-shell` (`packaging/kalango-shell`) | `/usr/bin`, `/usr/share/kalango`; starred shortcuts in `~/.config/kalango` |
+| Tool: `kalango-calendar` | `home/.local/bin` | same under `~` |
+| Launchers, autostart | **kalango OBS package** `kalango-shell` (`packaging/kalango-shell`) (launcher, hints, keys, the shell at login); the calendar's stays in `home/.local/share/applications` | `/usr/share/applications`, `/etc/xdg/autostart` |
+| Notification server (D-Bus service) | `home/.local/share/dbus-1/services`: a user service beats Plasma's, a system one wouldn't (#45) | same under `~` |
 | Notification server auto-start (D-Bus, overrides Plasma's) | `home/.local/share/dbus-1/services` | same under `~` |
-| Wallpapers (24 drawings) | `wallpapers/*.svg`, rendered by `scripts/install-wallpapers.sh` | `~/.local/share/wallpapers/kalango` (4K PNG) |
-| Icon theme (Papirus-Dark + kalango folders, trash, neon interface icons; GPL-3.0, derived from Papirus) | generated by `scripts/build-icons.py` | `~/.local/share/icons/kalango` |
-| Cursor theme (Breeze recolored) | generated by `scripts/build-cursors.py` | `~/.icons/kalango-cursors` |
-| App style: Kvantum theme (GPL-3.0, derived from Kvantum's default) | `home/.config/Kvantum` | same under `~` |
-| Global Theme and Plasma style | `home/.local/share/plasma` | same under `~` |
-| Window decoration (Aurorae) | `home/.local/share/aurorae` | same under `~` |
-| Login screen (SDDM theme, wallpapers, font, cursor) | `sddm/kalango`, installed by `scripts/install-login-theme.sh` | `/usr/share/sddm/themes/kalango`, `/usr/share/fonts/kalango`, `/usr/share/icons/kalango-cursors`, `/etc/sddm.conf.d/10-kalango.conf` |
-| KDE settings, shortcuts, window rules, panel removal, slideshow, lock screen | `apply.sh`, `scripts/kde-shortcut.py` | KDE config files in `~/.config` |
+| Wallpapers (24 drawings) | **kalango OBS package** `kalango-wallpapers` (`packaging/kalango-wallpapers`): SVGs rendered at build time; drop a file in and merge to add one | `/usr/share/wallpapers/kalango` (4K PNG), updated by zypper |
+| Icon theme (Papirus-Dark + kalango folders, trash, neon interface icons; GPL-3.0, derived from Papirus) | **kalango OBS package** `kalango-icon-theme` (`packaging/kalango-icon-theme`), generated by `build-icons.py` at build time; OBS rebuilds it when Papirus changes | `/usr/share/icons/kalango`, updated by zypper |
+| Cursor theme (Breeze recolored) | **kalango OBS package** `kalango-cursors` (`packaging/kalango-cursors`), generated by `build-cursors.py` at build time; OBS rebuilds it when Breeze's cursors change | `/usr/share/icons/kalango-cursors`, updated by zypper |
+| App style: Kvantum theme (GPL-3.0, derived from Kvantum's default) | **kalango OBS package** `kalango-kvantum-theme` (`packaging/kalango-kvantum-theme`), 50% glass; `APP_OPACITY` in `apply.sh` makes a personal copy with another value | `/usr/share/Kvantum/kalango`, updated by zypper |
+| Global Theme and Plasma style | **kalango OBS package** `kalango-plasma-theme` (`packaging/kalango-plasma-theme`) | `/usr/share/plasma`, updated by zypper |
+| Window decoration (Aurorae) | **kalango OBS package** `kalango-plasma-theme` (`packaging/kalango-plasma-theme`) | `/usr/share/aurorae/themes/kalango`, updated by zypper |
+| Alt+Tab switcher (based on KDE's Sidebar, GPL-2.0-or-later) | **kalango OBS package** `kalango-plasma-theme` (`packaging/kalango-plasma-theme`) | `/usr/share/kwin/tabbox/kalango`, updated by zypper |
+| Login screen (SDDM theme) | **kalango OBS package** `kalango-sddm-theme` (`packaging/kalango-sddm-theme`); brings the wallpapers, cursor and font packages | `/usr/share/sddm/themes/kalango`, `/etc/sddm.conf.d/10-kalango.conf`, updated by zypper |
+| KDE settings: theme, colors, icons, cursor, fonts, tiling, borders, blur, lock screen, Konsole, window rules | **kalango OBS package** `kalango-settings` (`packaging/kalango-settings`): defaults for every user in `/etc/xdg/kalango`, which `/etc/profile.d/kalango.sh` reads before openSUSE's `/etc/xdg`; `kalango-apply` writes them into an existing user's config | `/etc/xdg/kalango`; your own `~/.config` still wins |
+| New users' desktop: no Plasma panel, the wallpaper slideshow | the Global Theme's layout script, in `kalango-plasma-theme` | `/usr/share/plasma/look-and-feel/org.kalango.desktop` |
+| Live parts: reloads, shortcuts, default browser, `APP_OPACITY` | `apply.sh`, `scripts/kde-shortcut.py` | KDE config files in `~/.config` |
 
 ## Not shipped
 

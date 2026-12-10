@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Kalango Keys
-Comment=Search all configured keyboard shortcuts
-Exec=@HOME@/.local/bin/kalango-keys --gui
-Icon=preferences-desktop-keyboard-shortcuts
-Terminal=false
-Categories=Utility;

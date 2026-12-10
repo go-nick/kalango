@@ -1,0 +1,24 @@
+# kalango's look. Tiling, borders, the top bar and shortcuts are not part of a global
+# theme: kalango-settings owns them. Its layout script sets up the wallpaper slideshow
+# and adds no panel, so applying this never brings a Plasma panel back.
+[kdeglobals][KDE]
+widgetStyle=kvantum
+
+[kdeglobals][General]
+ColorScheme=kalango
+
+[kdeglobals][Icons]
+Theme=kalango
+
+[plasmarc][Theme]
+name=kalango
+
+[kcminputrc][Mouse]
+cursorTheme=kalango-cursors
+
+[kwinrc][org.kde.kdecoration2]
+library=org.kde.kwin.aurorae
+theme=__aurorae__svg__kalango
+
+[ksplashrc][KSplash]
+Theme=org.kde.breeze.desktop
