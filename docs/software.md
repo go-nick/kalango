@@ -19,6 +19,7 @@ the official Tumbleweed repos, so they go straight onto the ISO.
 | Flight Deck Calendar + `patches/flight-deck-qt612-names.patch` | v1.1.0 | `scripts/install-calendar.sh` | `~/.config/quickshell/kalango-calendar/flightdeck` | Calendar panel, GPL-3.0, kept out of this repo. The patch renames what clashes on Qt 6.12 |
 | Wave Terminal | v0.14.5 | **kalango OBS package** `waveterm` (`packaging/waveterm`), repackaged from the official release RPM | `/opt/Wave`, updated by zypper | Terminal. Runs under XWayland for blur. Includes kalango's theme, defaults, `kalango-wave` and the KWin placement script |
 | Zen Browser | 1.25.1b | **kalango OBS package** `zen-browser` (`packaging/zen-browser`), repackaged from the official release tarball | `/usr/lib64/zen`, updated by zypper (its own updater is off) | Browser, not customized. `scripts/zen-keep-profile.sh` keeps the profile when moving from the old `~/.local/opt/zen` |
+| mise | 2026.12.6 | **kalango OBS package** `mise` (`packaging/mise`), repackaged from the official release | `/usr/bin/mise`, updated by zypper (its own self-update is off); `/etc/profile.d/mise.sh` puts its shims first in PATH | Developer tool versions per project (Go, Node, …), installed into the user's home |
 
 ## 3. kalango's own files
 

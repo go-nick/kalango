@@ -34,6 +34,8 @@ Requires:       iosevka-fonts
 Requires:       meslo-lg-fonts
 # To tweak the app style
 Requires:       kvantum-manager
+# Developer tools in the version each project asks for (Go, Node, ...)
+Requires:       mise
 # xdg-settings, xdg-mime: apply.sh sets the default browser
 Requires:       xdg-utils
 # The calendar (Flight Deck) keeps its sign-in tokens in the keyring
